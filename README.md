@@ -173,3 +173,32 @@ Node 22 or newer is required. Remote JSON is downloaded with the built-in
 `fetch`, so the deprecated `request` package and `moment` are no longer
 dependencies. A non-2xx response now rejects the promise with an error that
 has a `status` property.
+
+## Caching and request options
+
+Each URL is cached separately, and entries are also separated by the
+headers and auth used, so different credentials never share a cached copy.
+
+Options can be set when creating the search function, and `headers`,
+`auth`, `forceRefresh`, `staleOnError` and `expires` can also be passed
+per call to override them:
+
+```js
+var jsonRemoteSearch = require('json-remote-search')({
+  url: 'https://example.com/data.json',
+  expires: 30000,
+  headers: { 'x-api-version': '2' },
+  auth: 'my-bearer-token', // or { bearer: '...' } or { username, password }
+  staleOnError: true
+});
+
+await jsonRemoteSearch('people[country=NZ].name');
+await jsonRemoteSearch('people', { forceRefresh: true });
+```
+
+- **`headers`**: extra request headers.
+- **`auth`**: a bearer token string, `{ bearer }`, or `{ username, password }` for basic auth.
+- **`forceRefresh`**: skip the cache and download again.
+- **`staleOnError`**: when a refresh fails, return the last good cached copy instead of rejecting. Off by default.
+
+`require('json-remote-search').clearCache()` drops every cached entry.
