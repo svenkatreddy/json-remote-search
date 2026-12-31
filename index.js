@@ -17,6 +17,9 @@ const defaultOptions = {
 
 const jsonRemoteSearch = (paramConfig) => {
   const config = Object.assign({}, defaultConfig, paramConfig);
+  if (config.expires === undefined) {
+    config.expires = defaultConfig.expires;
+  }
   return (query, paramOptions) => {
     const options = Object.assign({}, defaultOptions, paramOptions);
     return new Promise( function(resolve,reject) {

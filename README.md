@@ -1,6 +1,4 @@
 # json-remote-search
-[![Build Status](https://travis-ci.org/svenkatreddy/json-remote-search.svg?branch=master)](https://travis-ci.org/svenkatreddy/json-remote-search)
-
 [![NPM](https://nodei.co/npm/json-remote-search.png?stars=true)](https://nodei.co/npm/json-remote-search/)
 
 Downloads remote json, keeps cache and provides searching api for it
@@ -168,3 +166,10 @@ The `result` will be:
 ## License
 
 Apache 2.0
+
+## Notes
+
+Node 22 or newer is required. Remote JSON is downloaded with the built-in
+`fetch`, so the deprecated `request` package and `moment` are no longer
+dependencies. A non-2xx response now rejects the promise with an error that
+has a `status` property.

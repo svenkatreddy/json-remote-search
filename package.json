@@ -1,10 +1,10 @@
 {
   "name": "json-remote-search",
-  "version": "0.9.4",
+  "version": "1.0.0",
   "description": "Downloads remote json, keeps cache and provides searching api for it",
   "main": "index.js",
   "scripts": {
-    "test": "mocha"
+    "test": "mocha test/service-test.js"
   },
   "repository": {
     "type": "git",
@@ -24,13 +24,20 @@
   },
   "homepage": "https://github.com/svenkatreddy/json-remote-search#readme",
   "dependencies": {
-    "json-query": "^2.2.0",
-    "moment": "^2.16.0",
-    "request": "^2.78.0"
+    "json-query": "^2.2.2"
   },
   "devDependencies": {
-    "mocha": "~2.2",
-    "chai": ">1.8.1"
+    "mocha": "^12.0.3"
   },
-  "engines":{"node": ">=4.0"}
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "index.js",
+    "lib"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
 }

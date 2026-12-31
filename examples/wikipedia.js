@@ -1,3 +1,4 @@
+// Manual example only. This calls a live Wikipedia API and is not part of the test suite.
 'use strict';
 
 var options = {
