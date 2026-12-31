@@ -1,6 +1,6 @@
 {
   "name": "json-remote-search",
-  "version": "0.9.4",
+  "version": "1.0.0",
   "description": "Downloads remote json, keeps cache and provides searching api for it",
   "main": "index.js",
   "scripts": {
@@ -30,7 +30,7 @@
     "mocha": "^12.0.3"
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=22.12.0"
   },
   "files": [
     "index.js",

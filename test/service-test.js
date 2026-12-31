@@ -61,11 +61,32 @@ describe('json-remote-search', function () {
   });
 
   it('serves from cache until the expiry passes', async function () {
+    // Force a real fetch first so this test cannot pass on data an
+    // earlier test left in the module-level cache.
+    const fresh = jsonRemoteSearchFactory({ url: baseUrl, expires: 0 });
+    const countBefore = requestCount;
+    const first = await fresh('requestCount');
+    assert.strictEqual(requestCount, countBefore + 1);
     const search = jsonRemoteSearchFactory({ url: baseUrl, expires: 60000 });
-    const first = await search('requestCount');
-    const countAfterFirst = requestCount;
     const second = await search('requestCount');
     assert.strictEqual(second.value, first.value);
-    assert.strictEqual(requestCount, countAfterFirst);
+    assert.strictEqual(requestCount, countBefore + 1);
+  });
+
+  it('treats expires: undefined as the default instead of never expiring', async function () {
+    const fresh = jsonRemoteSearchFactory({ url: baseUrl, expires: 0 });
+    await fresh('requestCount');
+    const search = jsonRemoteSearchFactory({ url: baseUrl, expires: undefined });
+    const countBefore = requestCount;
+    await search('requestCount');
+    assert.strictEqual(requestCount, countBefore);
+    const realNow = Date.now;
+    Date.now = () => realNow() + 31000;
+    try {
+      await search('requestCount');
+    } finally {
+      Date.now = realNow;
+    }
+    assert.strictEqual(requestCount, countBefore + 1);
   });
 });
